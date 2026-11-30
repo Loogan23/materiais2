@@ -69,7 +69,7 @@
 
 % Metadados da Apresentação
 \title[Tema 4: Optoeletrônica e Fotodetectores]{\textbf{Capítulo 8: Materiais e Dispositivos Optoeletrônicos}}
-\subtitle{Revisão Teórica (8.1 a 8.4) e Caracterização Experimental da Responsividade do Fotodiodo InGaAs (SM05PD5A)}
+\subtitle{Revisão Teórica (8.1 a 8.4) e Comparação Experimental entre Fotodiodos de Si (SM05PD1A) e Ge (SM05PD6A) em Modo Fotovoltaico}
 \author[Equipe 4: Logan e Samuel Farias]{\textbf{Equipe 4:} Logan e Samuel Farias}
 \institute[Materiais Eletrônicos e Optoeletrônicos]{%
   Disciplina: Materiais Eletrônicos e Optoeletrônicos $\bullet$ 2ª Avaliação --- Seminários
@@ -89,26 +89,26 @@
   \vspace{-0.45cm}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.485\textwidth}
-      \begin{block}{\footnotesize Parte I: Revisão Teórica (Slides 2--5)}
+      \begin{block}{\footnotesize Parte I: Revisão Teórica (Slides 2--7)}
         \scriptsize
-        \textbf{8.1} Propriedades Ópticas $\bullet$ \textbf{8.2} Modelo Clássico (Drude e Lorentz) $\bullet$ \textbf{8.3} Teoria Quântica e \textit{Gap} $\bullet$ \textbf{8.4} Fotodetectores e Responsividade.
+        \textbf{8.1} Propriedades Ópticas $\bullet$ \textbf{8.2} Modelo Clássico (Drude e Lorentz) $\bullet$ \textbf{8.3} Teoria Quântica e \textit{Gap} $\bullet$ \textbf{8.4} Fotodetectores e Modo Fotovoltaico.
       \end{block}
     \end{column}
     \begin{column}{0.485\textwidth}
-      \begin{alertblock}{\footnotesize Parte II: Experimento e Resultados (Slides 6--10)}
+      \begin{alertblock}{\footnotesize Parte II: Experimento e Resultados (Slides 8--13)}
         \scriptsize
-        Caracterização de $\mathcal{R}(\lambda)$ no \textbf{SM05PD5A} ($\text{InGaAs}$) com lasers \textbf{MCLS1} ($1350\text{ nm}$ e $1550\text{ nm}$), módulo \textbf{PBM42} e vídeo demonstrativo.
+        Comparação em \textbf{modo fotovoltaico} (leitura direta no osciloscópio) entre \textbf{SM05PD1A} ($\text{Si}$) e \textbf{SM05PD6A} ($\text{Ge}$) com laser \textbf{MCLS1} ($1550\text{ nm}$, $20\,^\circ\text{C}$).
       \end{alertblock}
     \end{column}
   \end{columns}
   \vspace{0.1cm}
   \begin{center}
-    \scriptsize \textcolor{SecondaryBlue}{\textbf{Referências:} S. M. Rezende, \textit{Materiais e Dispositivos Eletrônicos}, 2ª Ed. (Cap. 8) $\bullet$ Datasheets Thorlabs (MCLS1, SM05PD5A, PBM42)}
+    \scriptsize \textcolor{SecondaryBlue}{\textbf{Referências:} S. M. Rezende, \textit{Materiais e Dispositivos Eletrônicos}, 2ª Ed. (Cap. 8) $\bullet$ Datasheets Thorlabs (MCLS1, SM05PD1A, SM05PD6A)}
   \end{center}
 \end{frame}
 
 % ============================================================================
-% SLIDE 2: [TEORIA 1/4] 8.1 PROPRIEDADES ÓPTICAS DOS MATERIAIS
+% SLIDE 2: [TEORIA 1/6] 8.1 PROPRIEDADES ÓPTICAS DOS MATERIAIS
 % ============================================================================
 \begin{frame}{8.1 Propriedades Ópticas dos Materiais}
   \begin{columns}[T, onlytextwidth]
@@ -151,7 +151,7 @@
 \end{frame}
 
 % ============================================================================
-% SLIDE 3: [TEORIA 2/4] 8.2 INTERAÇÃO DA RADIAÇÃO COM A MATÉRIA - MODELO CLÁSSICO
+% SLIDE 3: [TEORIA 2/6] 8.2 INTERAÇÃO DA RADIAÇÃO COM A MATÉRIA - MODELO CLÁSSICO
 % ============================================================================
 \begin{frame}[shrink=2]{8.2 Interação da Radiação com a Matéria --- Modelo Clássico}
   \begin{columns}[T, onlytextwidth]
@@ -187,168 +187,241 @@
           \item \textbf{Ressonância ($\omega \approx \omega_0$):} Pico Lorentziano de absorção ($\varepsilon''$) associado à dispersão em $\varepsilon'(\omega)$ (Kramers-Kronig).
         \end{itemize}
       \end{block}
-      \vspace{-0.15cm}
-      \begin{alertblock}{Limite Clássico}
-        \scriptsize Não explica o corte abrupto de absorção em $E_g$ nos semicondutores $\rightarrow$ requer descrição quântica (Seção 8.3).
-      \end{alertblock}
     \end{column}
   \end{columns}
+  \vspace{-0.12cm}
+  \begin{alertblock}{Limite Clássico}
+    \footnotesize Os modelos clássicos de Drude e Lorentz descrevem ressonâncias discretas, mas \textbf{não explicam o corte abrupto de absorção contínua em $E_g$} nos semicondutores $\rightarrow$ requer descrição quântica de bandas de energia (Seção 8.3).
+  \end{alertblock}
 \end{frame}
 
 % ============================================================================
-% SLIDE 4: [TEORIA 3/4] 8.3 TEORIA QUÂNTICA DA INTERAÇÃO RADIAÇÃO-MATÉRIA
+% SLIDE 4: [TEORIA 3/6] 8.3 TEORIA QUÂNTICA DA INTERAÇÃO RADIAÇÃO-MATÉRIA
 % ============================================================================
-\begin{frame}[shrink=7]{8.3 Teoria Quântica da Interação Radiação-Matéria}
+\begin{frame}{8.3 Teoria Quântica da Interação Radiação-Matéria}
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.56\textwidth}
+    \begin{column}{0.48\textwidth}
       \begin{block}{Transições Quânticas (Regra de Ouro de Fermi)}
-        A perturbação de dipolo elétrico $\mathcal{H}' = -\mathcal{E}p_y e^{-i\omega t}$ induz transições $E_1 \to E_2$ com taxa:
+        A perturbação de dipolo elétrico $\mathcal{H}' = -\mathcal{E}p_y e^{-i\omega t}$ induz transições entre estados $E_1 \to E_2$ com taxa:
         \[
           W_{12} = \frac{2\pi}{\hbar}\mathcal{E}^2 p_{12}^2 D(E_2 - E_1 - \hbar\omega)
         \]
-        Exige $\hbar\omega = E_2 - E_1$, $p_{12} \neq 0$ e $N_1 > N_2$.
+        \begin{itemize}
+          \item \textbf{Conservação de energia:} $\hbar\omega = E_2 - E_1$.
+          \item \textbf{Elemento de matriz dipolar:} $p_{12} \neq 0$ (regra de seleção permitida).
+          \item \textbf{Absorção líquida:} exige ocupação $N_1 > N_2$ (equilíbrio térmico).
+        \end{itemize}
       \end{block}
-      \vspace{-0.15cm}
+      \vspace{-0.1cm}
+      \begin{exampleblock}{Conservação de Momento Cristalina}
+        Como o vetor de onda do fóton é muito pequeno ($k_{\text{fóton}} = 2\pi/\lambda \ll \pi/a$), transições ópticas diretas são verticais no diagrama $E \times k$ ($\vec{k}_f \simeq \vec{k}_i$).
+      \end{exampleblock}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
       \begin{alertblock}{Transições Interbanda em Semicondutores}
         \begin{itemize}
-          \item \textbf{Condição de absorção:} $\hbar\omega \ge E_g$ (abaixo de $E_g$, o material é transparente).
+          \item \textbf{Condição fundamental de absorção:} $\hbar\omega \ge E_g$ (para $\hbar\omega < E_g$, o semicondutor intrínseco é transparente).
           \item \textbf{Comprimento de onda de corte ($\lambda_g$):}
           \[
             \lambda \le \lambda_g = \frac{hc}{E_g} \implies \mathbf{\lambda_g\,(\mu\text{m}) \approx \frac{1{,}24}{E_g\,(\text{eV})}}
           \]
-          \item \textbf{Gap Direto} ($\text{GaAs}, \text{InP}, \text{InGaAs}$): $\vec{k}_f \simeq \vec{k}_i$, absorção forte $\alpha \propto (\hbar\omega - E_g)^{1/2}/\omega$.
-          \item \textbf{Gap Indireto} ($\text{Si}, \text{Ge}$): exige participação de um \textbf{fônon} ($\hbar\Omega, \vec{q}$).
+          \item \textbf{Gap Direto} ($\text{GaAs}, \text{InP}, \text{InGaAs}$): mínimo da banda de condução alinhado ao topo da valência ($\vec{k}_f \simeq \vec{k}_i$), gerando absorção intensa $\alpha(\omega) \propto (\hbar\omega - E_g)^{1/2}/\omega$.
+          \item \textbf{Gap Indireto} ($\mathbf{\text{Si}}, \mathbf{\text{Ge}}$): extremos em diferentes vetores $\vec{k}$; a transição próxima a $E_g$ exige emissão ou absorção simultânea de um \textbf{fônon} ($\hbar\Omega, \vec{q}$).
         \end{itemize}
       \end{alertblock}
-    \end{column}
-
-    \begin{column}{0.41\textwidth}
-      \begin{center}
-        \includegraphics[height=2.35cm]{figuras/rezende_gap_direto.png}\\
-        {\scriptsize \textbf{Fig. 8.8 (Rezende):} Absorção em \textit{gap} direto ($\hbar\omega \ge E_g$).}
-      \end{center}
-      \vspace{-0.15cm}
-      \begin{table}
-        \centering
-        \scriptsize
-        \begin{tabular}{lccc}
-          \toprule
-          \textbf{Material} & \textbf{Gap} & $E_g$ (eV) & $\lambda_g$ ($\mu$m) \\
-          \midrule
-          $\text{Si}$ & Indireto & $1{,}12$ & $1{,}11$ \\
-          $\text{Ge}$ & Indireto & $0{,}67$ & $1{,}88$ \\
-          $\text{GaAs}$ & Direto & $1{,}43$ & $0{,}86$ \\
-          $\text{InP}$ & Direto & $1{,}35$ & $0{,}92$ \\
-          \textbf{InGaAs} & \textbf{Direto} & $\mathbf{0{,}73}$ & $\mathbf{1{,}70}$ \\
-          \bottomrule
-        \end{tabular}
-      \end{table}
-      \vspace{-0.2cm}
-      {\scriptsize \textcolor{LaserRed}{\textbf{Nota:}} O $\text{Si}$ corta em $1{,}11\,\mu\text{m}$; para $1350/1550\text{ nm}$ usa-se $\text{InGaAs}$.}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ============================================================================
-% SLIDE 5: [TEORIA 4/4] 8.4 FOTODETECTORES E FOTODIODOS
+% SLIDE 5: [TEORIA 4/6] DEDICADO À FIG. 8.8 E TABELA DE SEMICONDUTORES
 % ============================================================================
-\begin{frame}[shrink=3]{8.4 Fotodetectores, Junção $p\text{-}n$ e Responsividade}
-  \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.56\textwidth}
-      \begin{block}{Princípios e Principais Dispositivos}
-        Para absorção eficiente, requer-se espessura ativa $d \gg \alpha^{-1}$ ($\alpha \sim 10^6\text{ m}^{-1}$). A \textbf{eficiência quântica} $\eta \in [0,1]$ mede os pares elétron-buraco coletados por fóton incidente.
-        \begin{itemize}
-          \item \textbf{Tipos:} Foto-resistores (LDR, alto ganho, lentos $\sim 50\text{ ms}$), \textbf{Fotodiodos} ($p\text{-}n$/PIN/Avalanche, rápidos $\sim\text{ns}$), Células Solares e CCDs.
-        \end{itemize}
+\begin{frame}{8.3 Transições Interbanda (Fig.\ 8.8) e Corte Espectral: Si vs.\ Ge}
+  \begin{columns}[c, onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Diagrama $E \times k$ (Gap Direto)}
+        \vspace{0.1cm}
+        \begin{center}
+          \includegraphics[height=4.3cm]{figuras/rezende_gap_direto.png}\\[4pt]
+          {\footnotesize \textbf{Fig.\ 8.8 (Rezende):} Absorção óptica interbanda para fótons com $\hbar\omega \ge \hbar\omega_g = E_g$. Fótons com $\hbar\omega < E_g$ atravessam o cristal sem absorção.}
+        \end{center}
       \end{block}
-      \vspace{-0.1cm}
-      \begin{exampleblock}{Fotodiodo $p\text{-}n$: Modos de Operação}
+    \end{column}
+
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Energia de \textit{Gap} e Corte $\lambda_g$ à Temperatura Ambiente}
+        \vspace{0.06cm}
+        \begin{center}
+          \small
+          \renewcommand{\arraystretch}{1.18}
+          \begin{tabular}{lccc}
+            \toprule
+            \textbf{Material} & \textbf{Tipo de Gap} & $E_g$ (eV) & $\lambda_g$ ($\mu$m) \\
+            \midrule
+            \textbf{Si (SM05PD1A)} & \textbf{Indireto} & $\mathbf{1{,}12}$ & $\mathbf{1{,}11}$ \\
+            \textbf{Ge (SM05PD6A)} & \textbf{Indireto} & $\mathbf{0{,}67}$ & $\mathbf{1{,}88}$ \\
+            $\text{GaAs}$ & Direto & $1{,}43$ & $0{,}86$ \\
+            $\text{InP}$ & Direto & $1{,}35$ & $0{,}92$ \\
+            $\text{InGaAs}$ & Direto & $0{,}73$ & $1{,}70$ \\
+            \bottomrule
+          \end{tabular}
+        \end{center}
+      \end{block}
+      \vspace{0.06cm}
+      \begin{alertblock}{Contraste Quântico em $\lambda = 1550\text{ nm}$ ($E_{\text{fóton}} = 0{,}80\text{ eV}$)}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Si (SM05PD1A):} $E_{\text{fóton}} = 0{,}80\text{ eV} < E_g = 1{,}12\text{ eV}$ ($\lambda > \lambda_g = 1{,}11\,\mu\text{m}$) $\Rightarrow$ \textbf{transparente}, sem geração de pares elétron-buraco.
+          \item \textbf{Ge (SM05PD6A):} $E_{\text{fóton}} = 0{,}80\text{ eV} > E_g = 0{,}67\text{ eV}$ (coincidindo com o vale direto do $\text{Ge}$ em $\approx 0{,}80\text{ eV}$) $\Rightarrow$ \textbf{forte absorção} em $1550\text{ nm}$.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 6: [TEORIA 5/6] 8.4 FOTODETECTORES E MODOS DE OPERAÇÃO
+% ============================================================================
+\begin{frame}[shrink=8]{8.4 Fotodetectores, Junção $p\text{-}n$ e Modo Fotovoltaico}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{\footnotesize Princípios e Equação do Fotodiodo $p\text{-}n$ (Eqs.\ 8.71--8.72)}
+        \footnotesize
+        Para absorção eficiente, requer-se $d \gg \alpha^{-1}$ ($\alpha \sim 10^6\text{ m}^{-1}$). A \textbf{eficiência quântica} $\eta \in [0,1]$ mede os pares coletados por fóton incidente:
         \[
           I = I_s\left(e^{eV/k_B T} - 1\right) - I_L, \qquad I_L = \frac{\eta \, e \, P_L \, \lambda}{hc}
         \]
         \begin{itemize}
-          \item \textbf{Fotovoltaico ($I=0$):} gera tensão $V_{ca}$; corrente de escuro mínima.
-          \item \textbf{Fotocondutivo ($V < 0$, Polarização Reversa):} usado no experimento; reduz $C_J$, aumenta velocidade e garante \textbf{linearidade} ($I_L \propto P_L$).
-        \end{itemize}
-      \end{exampleblock}
-    \end{column}
-
-    \begin{column}{0.41\textwidth}
-      \begin{center}
-        \begin{columns}[c, onlytextwidth]
-          \begin{column}{0.49\textwidth}
-            \centering
-            \includegraphics[height=2.15cm]{figuras/rezende_absorcao.png}\\
-            {\tiny \textbf{Fig. 8.15:} $\alpha(\lambda)$ por material.}
-          \end{column}
-          \begin{column}{0.49\textwidth}
-            \centering
-            \includegraphics[height=2.15cm]{figuras/rezende_curva_iv.png}\\
-            {\tiny \textbf{Fig. 8.20:} Curva $I\text{--}V$ iluminada.}
-          \end{column}
-        \end{columns}
-      \end{center}
-      \vspace{0.05cm}
-      \begin{alertblock}{Responsividade $\mathcal{R}(\lambda)$ [A/W]}
-        Razão entre fotocorrente ($I_P \equiv I_L$) e potência óptica ($P$):
-        \[
-          \mathbf{\mathcal{R}(\lambda) = \frac{I_P}{P} = \frac{\eta \, e \, \lambda}{hc} \approx \eta\,\frac{\lambda\,(\mu\text{m})}{1{,}24}\;\text{[A/W]}}
-        \]
-        \scriptsize Para potência $P$ fixa, $\lambda$ maior fornece mais fótons/s ($\Phi = P\lambda/hc$), elevando $\mathcal{R}(\lambda)$.
-      \end{alertblock}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ============================================================================
-% SLIDE 6: [EXPERIMENTO 1/5] ARRANJO EXPERIMENTAL E EQUIPAMENTOS
-% ============================================================================
-\begin{frame}[shrink=2]{Parte Experimental: Arranjo e Equipamentos}
-  \begin{center}
-    \begin{tikzpicture}[
-      box/.style={rectangle, rounded corners=4pt, draw=PrimaryBlue, very thick, fill=LightBg, text width=2.65cm, align=center, minimum height=1.25cm, font=\scriptsize\sffamily},
-      laserbox/.style={rectangle, rounded corners=4pt, draw=LaserRed, very thick, fill=AlertBg, text width=2.75cm, align=center, minimum height=1.25cm, font=\scriptsize\sffamily},
-      arrow/.style={-{Stealth[length=2.1mm, width=1.6mm]}, very thick, color=PrimaryBlue},
-      optarrow/.style={-{Stealth[length=2.1mm, width=1.6mm]}, very thick, color=LaserRed, dashed}
-    ]
-      \node[laserbox] (mcls) {\textbf{Fonte Laser MCLS1}\\Lasers Diodo em Fibra\\$\lambda_1 = 1350\text{ nm}$ e $\lambda_2 = 1550\text{ nm}$};
-      \node[box, right=0.95cm of mcls] (pd) {\textbf{Fotodiodo SM05PD5A}\\Sensor $\text{InGaAs}$\\Área: $3{,}1\text{ mm}^2$ ($\varnothing\,2{,}0\text{ mm}$)};
-      \node[box, right=0.95cm of pd] (pbm) {\textbf{Módulo PBM42}\\Polarização Reversa\\($V_R \le 3\text{ V}$) + Filtro RC};
-      \node[box, right=0.95cm of pbm] (meas) {\textbf{Carga $R_L$ e Leitura}\\Medição de $V_o$ ou $I_P$\\$\mathcal{R}(\lambda) = I_P / P$};
-
-      \draw[optarrow] (mcls) -- node[above, font=\scriptsize\bfseries, color=LaserRed] {Fibra} node[below, font=\tiny, color=LaserRed] {$P$} (pd);
-      \draw[arrow] (pd) -- node[above, font=\scriptsize\bfseries] {BNC} node[below, font=\tiny] {$I_P(\lambda)$} (pbm);
-      \draw[arrow] (pbm) -- node[above, font=\scriptsize\bfseries] {SMA} node[below, font=\tiny] {Sinal CC} (meas);
-    \end{tikzpicture}
-  \end{center}
-  \vspace{-0.1cm}
-  \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.53\textwidth}
-      \begin{block}{Especificações dos Componentes (Datasheets)}
-        \scriptsize
-        \begin{itemize}
-          \item \textbf{Fonte Thorlabs MCLS1:} 4 canais acoplados a fibra (\texttt{FC/PC}), controle de corrente ($0{,}01\text{ mA}$) e TEC ($20\text{--}30\,^\circ\text{C}$, $\pm 0{,}01\,^\circ\text{C}$). Precisão do visor: $\pm 10\%$. Laser Classe 3B (\textit{Keylock}, \textit{Interlock}, delay $3\text{ s}$).
-          \item \textbf{Fotodiodo SM05PD5A ($\text{InGaAs}$):} faixa $800\text{--}1700\text{ nm}$, pico $\mathcal{R}(1590\text{ nm}) = 1{,}04\text{ A/W}$, cátodo aterrado, $C_J = 100\text{ pF}$, $I_d = 50\text{ nA}$ ($1\text{ V}$), \textbf{máx. $V_R = 3\text{ V}$}.
-          \item \textbf{Módulo PBM42:} aplica $V_R$ (pino central positivo para cátodo aterrado) via filtro RC ($1\text{ k}\Omega$, $0{,}1\,\mu\text{F}$).
+          \setlength{\itemsep}{1pt}
+          \item \textbf{Foto-resistores (LDR):} alto ganho, porém lentos ($\sim 50\text{ ms}$).
+          \item \textbf{Fotodiodos ($p\text{-}n$, PIN, APD):} rápidos ($\text{ns}$--$\mu\text{s}$), além de células solares e CCDs.
         \end{itemize}
       \end{block}
+      \vspace{-0.12cm}
+      \begin{alertblock}{\footnotesize Modo Fotovoltaico (Adotado no Experimento, Eq.\ 8.73)}
+        \footnotesize
+        Em circuito aberto ($I = 0$, alta impedância sem polarização externa), a junção iluminada gera uma \textbf{tensão de circuito aberto} $V_{ca}$:
+        \[
+          \mathbf{V_{ca} = \frac{k_B T}{e}\ln\!\left(\frac{I_L}{I_s} + 1\right)}
+        \]
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item \textbf{Resposta logarítmica:} $V_{ca}$ satura suavemente com $P_L$; ruído de escuro mínimo.
+          \item \textit{Contraste --- Fotocondutivo ($V < 0$):} usa polarização reversa para linearidade ($I_L \propto P_L$) e menor $C_J$, com corrente de escuro $I_d$.
+        \end{itemize}
+      \end{alertblock}
     \end{column}
 
     \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{\footnotesize Responsividade $\mathcal{R}(\lambda)$ [A/W]}
+        \footnotesize
+        Razão entre a fotocorrente gerada ($I_L$) e a potência óptica incidente ($P_L$):
+        \[
+          \mathcal{R}(\lambda) = \frac{I_L}{P_L} = \frac{\eta \, e \, \lambda}{hc} \approx \eta\,\frac{\lambda\,(\mu\text{m})}{1{,}24}\;\text{[A/W]}
+        \]
+        \begin{itemize}
+          \setlength{\itemsep}{2pt}
+          \item \textbf{Crescimento com $\lambda$:} até o pico espectral, menor $hc/\lambda$ implica maior fluxo de fótons por Watt.
+          \item \textbf{Corte ($\lambda > \lambda_g$):} para $\hbar\omega < E_g$, $\eta \to 0$ e $\mathcal{R}(\lambda) \to 0$.
+        \end{itemize}
+      \end{exampleblock}
+      \vspace{-0.06cm}
+      \begin{block}{\footnotesize Corrente de Saturação Reversa ($I_s$)}
+        \footnotesize
+        A geração térmica de pares varia como $\exp(-E_g / 2k_B T)$. Assim, o $\text{Ge}$ ($E_g = 0{,}67\text{ eV}$) possui $I_s$ ordens de grandeza maior que o $\text{Si}$ ($1{,}12\text{ eV}$), resultando em $V_{ca}$ intrinsecamente menor ($\sim 0{,}1\text{ V}$ no $\text{Ge}$ vs.\ $\sim 0{,}5\text{--}0{,}6\text{ V}$ no $\text{Si}$).
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 7: [TEORIA 6/6] DEDICADO ÀS IMAGENS FIG. 8.15 E FIG. 8.20
+% ============================================================================
+\begin{frame}{8.4 Coeficiente de Absorção (Fig.\ 8.15) e Curva $I\text{--}V$ (Fig.\ 8.20)}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{block}{Fig.\ 8.15 (Rezende): Espectro de Absorção $\alpha(\lambda)$}
+        \vspace{0.08cm}
+        \begin{center}
+          \includegraphics[height=4.35cm]{figuras/rezende_absorcao.png}
+        \end{center}
+        \vspace{-0.1cm}
+        \footnotesize
+        \begin{itemize}
+          \item Em $\lambda = 1{,}55\,\mu\text{m}$: o $\text{Si}$ já sofreu corte abrupto em $\sim 1{,}1\,\mu\text{m}$ (transparente), enquanto o \textbf{$\text{Ge}$} mantém alta absorção ($\alpha \sim 10^5\text{--}10^6\text{ m}^{-1}$).
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.485\textwidth}
+      \begin{alertblock}{Fig.\ 8.20 (Rezende): Curva $I\text{--}V$ e Ponto $V_{ca}$}
+        \vspace{0.08cm}
+        \begin{center}
+          \includegraphics[height=4.35cm]{figuras/rezende_curva_iv.png}
+        \end{center}
+        \vspace{-0.1cm}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Modo fotovoltaico ($I = 0$):} interseção da curva deslocada ($P_2 > P_1 > 0$) com o eixo horizontal define $V_{ca}$, com crescimento \textbf{logarítmico} em $P_L$.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 8: [EXPERIMENTO 1/6] ARRANJO EXPERIMENTAL E EQUIPAMENTOS
+% ============================================================================
+\begin{frame}[shrink=2]{Parte Experimental: Arranjo Fotovoltaico e Equipamentos}
+  \begin{center}
+    \begin{tikzpicture}[
+      box/.style={rectangle, rounded corners=4pt, draw=PrimaryBlue, very thick, fill=LightBg, text width=3.20cm, align=center, minimum height=1.20cm, font=\scriptsize\sffamily},
+      laserbox/.style={rectangle, rounded corners=4pt, draw=LaserRed, very thick, fill=AlertBg, text width=3.25cm, align=center, minimum height=1.20cm, font=\scriptsize\sffamily},
+      scopebox/.style={rectangle, rounded corners=4pt, draw=PrimaryBlue!85!teal, very thick, fill=LightBg, text width=3.25cm, align=center, minimum height=1.20cm, font=\scriptsize\sffamily},
+      arrow/.style={-{Stealth[length=2.2mm, width=1.6mm]}, very thick, color=PrimaryBlue},
+      optarrow/.style={-{Stealth[length=2.2mm, width=1.6mm]}, very thick, color=LaserRed, dashed}
+    ]
+      \node[laserbox] (mcls) {\textbf{Fonte Laser MCLS1}\\$\lambda = 1550\text{ nm}$ ($T = 20\,^\circ\text{C}$)\\$I_{\text{laser}} \in \{8{,}4;\; 16{,}6;\; 25{,}0\}\text{ mA}$};
+      \node[box, right=1.55cm of mcls] (pd) {\textbf{Fotodiodos em Teste}\\SM05PD1A ($\text{Si}$) vs.\ SM05PD6A ($\text{Ge}$)\\\textbf{Sem polarização externa}};
+      \node[scopebox, right=1.55cm of pd] (osc) {\textbf{Osciloscópio (Fotovoltaico)}\\Entrada direta de alta impedância\\Escala vertical: $100\text{ mV/div}$};
+
+      \draw[optarrow] (mcls) -- node[above, font=\scriptsize\bfseries, color=LaserRed] {Fibra FC/PC} node[below, font=\tiny, color=LaserRed] {Feixe $1550\text{ nm}$} (pd);
+      \draw[arrow] (pd) -- node[above, font=\scriptsize\bfseries] {SMA/BNC} node[below, font=\tiny] {Tensão $V_{ca}$} (osc);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{-0.12cm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{block}{Equipamentos Utilizados no Novo Procedimento}
+        \vspace{0.06cm}
+        \footnotesize
+        \begin{itemize}
+          \setlength{\itemsep}{5pt}
+          \item \textbf{Fonte Laser Thorlabs MCLS1:} canal de $\mathbf{1550\text{ nm}}$ acoplado a fibra (\texttt{FC/PC}), estabilizado termicamente em $\mathbf{T = 20\,^\circ\text{C}}$ (controle TEC, passo $0{,}01\text{ mA}$), com corrente máxima utilizada de $\mathbf{25\text{ mA}}$.
+          \item \textbf{Fotodiodo SM05PD1A ($\text{Si}$, diodo FDS100):} faixa $350\text{--}1100\text{ nm}$, pico $\lambda_P = 980\text{ nm}$ ($\mathcal{R} = 0{,}65\text{ A/W}$), área $13\text{ mm}^2$ ($3{,}6\times 3{,}6\text{ mm}$), $I_d = 1{,}0\text{ nA}$ típ.\ ($20\text{ V}$).
+          \item \textbf{Fotodiodo SM05PD6A ($\text{Ge}$, diodo FDG03):} faixa $800\text{--}1800\text{ nm}$, pico $\lambda_P = 1550\text{ nm}$ ($\mathcal{R} = 0{,}85\text{ A/W}$ típ.), área $7{,}1\text{ mm}^2$ ($\varnothing\,3{,}0\text{ mm}$), $I_d \le 4\,\mu\text{A}$ ($1\text{ V}$), $R_{\text{shunt}} \ge 25\text{ k}\Omega$.
+          \item \textbf{Osciloscópio Digital:} conexão direta na entrada de alta impedância (típ.\ $1\text{ M}\Omega$) sem módulo de polarização, operando os fotodiodos em \textbf{modo fotovoltaico} na escala de $\mathbf{100\text{ mV/div}}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.41\textwidth}
+      \vspace{0.12cm}
       \begin{center}
-        \includegraphics[height=1.85cm]{figuras/mcls1_foto.png}\\[2pt]
-        {\tiny \textbf{Fonte Multicanal MCLS1}}
-        \vspace{0.1cm}
+        \includegraphics[height=1.95cm]{figuras/mcls1_foto.png}\\[2pt]
+        {\scriptsize \textbf{Fonte Multicanal MCLS1}}
+        \vspace{0.25cm}
         \begin{columns}[c, onlytextwidth]
           \begin{column}{0.48\textwidth}
             \centering
-            \includegraphics[height=1.55cm]{figuras/sm05pd5a_foto.png}\\
-            {\tiny \textbf{SM05PD5A}}
+            \includegraphics[height=1.7cm]{figuras/sm05pd1a_foto.png}\\
+            {\scriptsize \textbf{SM05PD1A ($\text{Si}$)}}
           \end{column}
           \begin{column}{0.48\textwidth}
             \centering
-            \includegraphics[height=1.55cm]{figuras/pbm42_foto.png}\\
-            {\tiny \textbf{PBM42}}
+            \includegraphics[height=1.7cm]{figuras/sm05pd6a_foto.png}\\
+            {\scriptsize \textbf{SM05PD6A ($\text{Ge}$)}}
           \end{column}
         \end{columns}
       \end{center}
@@ -357,143 +430,236 @@
 \end{frame}
 
 % ============================================================================
-% SLIDE 7: [EXPERIMENTO 2/5] CIRCUITO, PROCEDIMENTO E EXIBIÇÃO DO VÍDEO
+% SLIDE 9: [EXPERIMENTO 2/6] MODELO FOTOVOLTAICO E ROTEIRO EXPERIMENTAL
 % ============================================================================
-\begin{frame}[shrink=2]{Circuito de Leitura, Procedimento e Vídeo do Experimento}
+\begin{frame}[shrink=7]{Modelo Fotovoltaico e Procedimento Experimental}
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.51\textwidth}
-      \begin{block}{Circuito Equivalente e Equações de Medição}
-        A fotocorrente $I_P$ percorre o resistor de carga $R_L$, gerando $V_o$:
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Equacionamento na Entrada do Osciloscópio}
+        Sem fonte de polarização externa e com a elevada resistência de entrada do osciloscópio ($R_{\text{osc}} \approx 1\text{ M}\Omega \gg R_{\text{shunt}}$), a corrente externa é praticamente nula ($I \approx 0$). A tensão medida aproxima-se da \textbf{Eq.\ (8.73) de Rezende}:
         \[
-          V_o = I_P \cdot R_L = P \cdot \mathcal{R}(\lambda) \cdot R_L \implies \mathcal{R}(\lambda) = \frac{V_o}{P \cdot R_L}
+          \begin{gathered}
+            V_{ca} = \frac{k_B T}{e}\ln\!\left(\frac{I_L}{I_s} + 1\right) \\[2pt]
+            V_T(20\,^\circ\text{C}) = \frac{k_B T}{e} \approx \mathbf{25{,}26\text{ mV}}
+          \end{gathered}
         \]
+        Como $I_L = \mathcal{R}(\lambda)\,P_L$ e, acima do limiar $I_{\text{th}}$ do laser diodo, $P_L \propto (I_{\text{laser}} - I_{\text{th}})$:
         \begin{itemize}
-          \item \textbf{Condição de operação:} manter $V_o \ll V_R$ ($V_R \le 3\text{ V}$) para preservar a polarização reversa e a linearidade.
-          \item \textbf{Banda dinâmica:} $f_{BW} = \frac{1}{2\pi R_L C_J}$ (em CC/CW, $R_L$ maior amplia $V_o$ sem comprometer a medida estática).
+          \item \textbf{Si em $1550\text{ nm}$:} $\mathcal{R}(1550) \approx 0 \implies I_L \approx 0 \implies \mathbf{V_{ca} \approx 0\text{ V}}$.
+          \item \textbf{Ge em $1550\text{ nm}$:} $\mathcal{R}(1550) \approx 0{,}85\text{ A/W} \implies V_{ca}$ cresce \textbf{logaritmicamente} com $I_{\text{laser}}$ (compressão em níveis mais altos).
         \end{itemize}
-        \begin{center}
-          \includegraphics[width=0.90\textwidth]{figuras/sm05pd5a_circuito.png}
-        \end{center}
       \end{block}
     \end{column}
 
-    \begin{column}{0.46\textwidth}
-      \begin{exampleblock}{Roteiro Experimental Adotado}
+    \begin{column}{0.47\textwidth}
+      \begin{exampleblock}{Procedimento Experimental Executado}
         \begin{enumerate}
-          \item Polarizar reversamente o \textbf{SM05PD5A} via \textbf{PBM42} ($V_R = \text{[valor] V}$) e registrar o nível no escuro ($P=0$).
-          \item Estabilizar o \textbf{MCLS1} em $T = 25{,}00\,^\circ\text{C}$ e acoplar a fibra ao detector.
-          \item Variar a potência $P$ (múltiplos pontos) em $\lambda_1 = 1350\text{ nm}$ e registrar $V_o$ (ou $I_P$).
-          \item Repetir a varredura para $\lambda_2 = 1550\text{ nm}$ e obter $\mathcal{R}_{\text{exp}}$ por ajuste linear.
+          \setlength{\itemsep}{5.5pt}
+          \item Selecionar o canal de $\mathbf{\lambda = 1550\text{ nm}}$ na fonte \textbf{MCLS1} e estabilizar a temperatura do laser em $\mathbf{T = 20\,^\circ\text{C}}$ (limite $I_{\text{máx}} = 25\text{ mA}$).
+          \item Conectar o fotodiodo diretamente à entrada do \textbf{osciloscópio} via cabo coaxial (eliminando o módulo de polarização reversa), ajustando a escala vertical para $\mathbf{100\text{ mV/div}}$.
+          \item Acoplar a fibra óptica ao detector e variar a corrente de alimentação do laser em \textbf{três patamares}:
+            \begin{itemize}
+              \setlength{\itemsep}{1pt}
+              \item \textbf{Nível 1:} $8{,}4\text{ mA}$ \quad $\bullet$ \quad \textbf{Nível 2:} $16{,}6\text{ mA}$
+              \item \textbf{Nível 3:} $25{,}0\text{ mA}$ (corrente máxima).
+            \end{itemize}
+          \item Registrar a tensão fotovoltaica $V$ para o \textbf{SM05PD1A ($\text{Si}$)} e repetir o ensaio nas mesmas condições para o \textbf{SM05PD6A ($\text{Ge}$)}.
         \end{enumerate}
       \end{exampleblock}
-      \vspace{-0.1cm}
-      \begin{alertblock}{Exibição em Sala: Vídeo do Experimento}
-        \scriptsize
-        \textbf{[Exibir vídeo gravado em laboratório neste momento]}
-        \begin{itemize}
-          \item Bancada real, ativação segura (NIR invisível), leitura no escuro e variação simultânea de $P$ e $V_o$ em $\lambda_1$ e $\lambda_2$.
-          \item \textbf{Em sala:} demonstração física do conjunto \texttt{SM05PD5A + PBM42} (desligado).
-        \end{itemize}
-      \end{alertblock}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ============================================================================
-% SLIDE 8: [EXPERIMENTO 3/5] COLETA DE DADOS E LINEARIDADE I_P x P
+% SLIDE 10: [EXPERIMENTO 3/6] CIRCUITO EQUIVALENTE FOTOVOLTAICO E COMPARAÇÃO
 % ============================================================================
-\begin{frame}{Resultados Experimentais: Coleta e Linearidade ($I_P \times P$)}
+\begin{frame}[shrink=2]{Circuito Equivalente (Modo Fotovoltaico) e Comparação Técnica}
+  \begin{block}{Modelo Elétrico da Medição Direta no Osciloscópio (Sem Polarização Reversa)}
+    \vspace{0.05cm}
+    \begin{center}
+      \begin{tikzpicture}[
+        >=Stealth,
+        font=\scriptsize\sffamily,
+        node distance=0.8cm
+      ]
+        % Caixa do Fotodiodo (fundo)
+        \draw[rounded corners=5pt, fill=white, draw=PrimaryBlue, thick, dashed] (-0.35,-1.25) rectangle (5.95,1.45);
+        \node[anchor=north west, font=\scriptsize\bfseries, color=PrimaryBlue] at (-0.25,1.40) {Fotodiodo (SM05PD1A ou SM05PD6A)};
+
+        % Caixa do Osciloscópio (desenhada ANTES dos fios para não cobri-los!)
+        \draw[rounded corners=5pt, fill=AlertBg!35!white, draw=PrimaryBlue!85!teal, thick] (8.55,-1.25) rectangle (12.25,1.45);
+        \node[anchor=north west, font=\scriptsize\bfseries, color=PrimaryBlue!85!teal] at (8.68,1.40) {Osciloscópio ($100\text{ mV/div}$)};
+
+        % Fótons incidentes
+        \draw[->, LaserRed, very thick] (-1.50, 0.45) -- (-0.42, 0.25);
+        \draw[->, LaserRed, very thick] (-1.50, 0.05) -- (-0.42, -0.15);
+        \node[align=center, font=\scriptsize\bfseries, color=LaserRed] at (-1.10, 0.85) {Laser\\$1550\text{ nm}$};
+
+        % Barramentos superior (Ânodo) e inferior (Cátodo/GND)
+        \draw[thick, PrimaryBlue] (0.45, 0.85) -- (9.75, 0.85);
+        \draw[thick, PrimaryBlue] (0.45, -0.85) -- (9.75, -0.85);
+
+        % Fonte de fotocorrente I_L (apontando para cima -> gera V > 0 no ânodo)
+        \draw[thick, PrimaryBlue] (0.45, -0.85) -- (0.45, -0.32);
+        \draw[thick, PrimaryBlue] (0.45, 0.32) -- (0.45, 0.85);
+        \draw[thick, PrimaryBlue, fill=AlertBg] (0.45, 0) circle (0.32);
+        \draw[->, LaserRed, very thick] (0.45, -0.20) -- (0.45, 0.22);
+        \node[left, font=\scriptsize\bfseries, color=LaserRed] at (0.10, 0) {$I_L$};
+
+        % Diodo ideal (conduz de cima p/ baixo: corrente direta I_D = I_s(e^{eV/kT}-1))
+        \draw[thick, PrimaryBlue] (2.00, 0.85) -- (2.00, 0.22);
+        \draw[thick, PrimaryBlue] (2.00, -0.22) -- (2.00, -0.85);
+        \draw[thick, PrimaryBlue, fill=LightBg] (1.78, 0.22) -- (2.22, 0.22) -- (2.00, -0.22) -- cycle;
+        \draw[very thick, PrimaryBlue] (1.78, -0.22) -- (2.22, -0.22);
+        \node[right, font=\scriptsize, color=PrimaryBlue] at (2.26, 0.0) {$I_D(V)$};
+
+        % Resistência Shunt R_sh
+        \draw[thick, PrimaryBlue] (3.65, 0.85) -- (3.65, 0.42) -- (3.48, 0.34) -- (3.82, 0.18) -- (3.48, 0.02) -- (3.82, -0.14) -- (3.48, -0.30) -- (3.65, -0.38) -- (3.65, -0.85);
+        \node[right, font=\scriptsize, color=PrimaryBlue] at (3.84, 0.0) {$R_{\text{shunt}}$};
+
+        % Capacitância de junção C_J
+        \draw[thick, PrimaryBlue] (5.10, 0.85) -- (5.10, 0.12);
+        \draw[very thick, PrimaryBlue] (4.84, 0.12) -- (5.36, 0.12);
+        \draw[very thick, PrimaryBlue] (4.84, -0.12) -- (5.36, -0.12);
+        \draw[thick, PrimaryBlue] (5.10, -0.12) -- (5.10, -0.85);
+        \node[right, font=\scriptsize, color=PrimaryBlue] at (5.36, 0.0) {$C_J$};
+
+        % Nós SMA e Cabo Coaxial
+        \fill[PrimaryBlue] (5.95, 0.85) circle (2pt);
+        \fill[PrimaryBlue] (5.95, -0.85) circle (2pt);
+        \node[above, font=\tiny\bfseries, color=SecondaryBlue] at (7.25, 0.92) {Cabo Coaxial (SMA/BNC)};
+        \node[below, font=\scriptsize\bfseries, color=PrimaryBlue] at (6.35, 0.80) {$+$};
+        \node[above, font=\scriptsize\bfseries, color=PrimaryBlue] at (6.35, -0.80) {$-$};
+
+        % Resistor de entrada do osciloscópio R_osc = 1 MOhm
+        \draw[thick, PrimaryBlue!85!teal] (9.75, 0.85) -- (9.75, 0.42) -- (9.58, 0.34) -- (9.92, 0.18) -- (9.58, 0.02) -- (9.92, -0.14) -- (9.58, -0.30) -- (9.75, -0.38) -- (9.75, -0.85);
+        \fill[PrimaryBlue!85!teal] (9.75, 0.85) circle (1.6pt);
+        \fill[PrimaryBlue!85!teal] (9.75, -0.85) circle (1.6pt);
+        \node[right, font=\scriptsize, align=left, color=PrimaryBlue!85!teal] at (10.00, 0.0) {$R_{\text{osc}} \approx 1\text{ M}\Omega$\\Leitura: $\mathbf{V \approx V_{ca}}$};
+
+        % Símbolo de terra (GND)
+        \draw[thick, PrimaryBlue] (7.25, -0.85) -- (7.25, -1.16);
+        \draw[thick, PrimaryBlue] (7.00, -1.16) -- (7.50, -1.16);
+        \draw[thick, PrimaryBlue] (7.09, -1.25) -- (7.41, -1.25);
+        \draw[thick, PrimaryBlue] (7.18, -1.34) -- (7.32, -1.34);
+      \end{tikzpicture}
+    \end{center}
+  \end{block}
+  \vspace{-0.08cm}
+  \begin{exampleblock}{Comparação das Especificações dos Fotodiodos (Datasheets Thorlabs)}
+    \vspace{0.03cm}
+    \begin{center}
+      \scriptsize
+      \renewcommand{\arraystretch}{1.15}
+      \begin{tabular}{lcccccc}
+        \toprule
+        \textbf{Modelo} & \textbf{Material (Diodo)} & \textbf{Gap $E_g$ / $\lambda_g$} & \textbf{Faixa Espectral} & \textbf{Pico $\lambda_P$} & $\mathcal{R}(1550\text{ nm})$ & \textbf{Corrente de Escuro $I_d$} \\
+        \midrule
+        \textbf{SM05PD1A} & $\text{Si}$ (FDS100) & $1{,}12\text{ eV}$ / $1{,}11\,\mu\text{m}$ & $350\text{--}1100\text{ nm}$ & $980\text{ nm}$ ($0{,}65\text{ A/W}$) & $\mathbf{0\text{ A/W}}$ (corte) & $1{,}0\text{ nA}$ típ.\ ($20\text{ V}$) \\
+        \textbf{SM05PD6A} & $\text{Ge}$ (FDG03) & $0{,}67\text{ eV}$ / $1{,}88\,\mu\text{m}$ & $800\text{--}1800\text{ nm}$ & $1550\text{ nm}$ ($0{,}85\text{ A/W}$) & $\mathbf{0{,}85\text{ A/W}}$ (pico) & $\le 4\,\mu\text{A}$ máx.\ ($1\text{ V}$) \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{exampleblock}
+\end{frame}
+
+% ============================================================================
+% SLIDE 11: [EXPERIMENTO 4/6] RESULTADOS EXPERIMENTAIS (TABELA + GRÁFICO)
+% ============================================================================
+\begin{frame}[shrink=2]{Resultados Experimentais: SM05PD1A ($\text{Si}$) vs.\ SM05PD6A ($\text{Ge}$)}
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.51\textwidth}
-      \begin{block}{Tabela de Medidas Experimentais ($T = 25{,}00\,^\circ\text{C}$)}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Medidas Obtidas ($1550\text{ nm}$, $T = 20\,^\circ\text{C}$)}
         \scriptsize
-        Parâmetros do circuito: $V_R = \text{[X] V}$, $R_L = \text{[Y] }\Omega$, sinal no escuro $V_{o,\text{esc}} = \text{[Z] mV}$.
+        Escala: $\mathbf{100\text{ mV/div}}$ $\bullet$ $I_{\text{máx}} = 25\text{ mA}$ $\bullet$ Modo fotovoltaico.
         \vspace{0.08cm}
         \begin{center}
-          \begin{tabular}{cccc|ccc}
+          \renewcommand{\arraystretch}{1.22}
+          \begin{tabular}{ccccc}
             \toprule
-            \multicolumn{4}{c|}{\textbf{Laser 1 ($\lambda_1 = 1350\text{ nm}$)}} & \multicolumn{3}{c}{\textbf{Laser 2 ($\lambda_2 = 1550\text{ nm}$)}} \\
-            $P$ & $V_o$ & $I_P$ & $\mathcal{R}_i$ & $P$ & $V_o$ & $I_P$ \\
-            (mW) & (mV) & (mA) & (A/W) & (mW) & (mV) & (mA) \\
+            \textbf{Nível} & $I_{\text{laser}}$ & \textbf{SM05PD1A} & \textbf{SM05PD6A} & $\Delta V$ \\
+             & (mA) & ($\text{Si}$) & ($\text{Ge}$) & ($\text{Ge}$) \\
             \midrule
-            \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} \\
-            \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} \\
-            \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} \\
-            \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} \\
-            \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} & \textit{---} \\
+            1 & $8{,}4$ & $\approx 0\text{ V}$ & $\approx \mathbf{80\text{ mV}}$ & --- \\
+            2 & $16{,}6$ & $\approx 0\text{ V}$ & $\approx \mathbf{110\text{ mV}}$ & $+30\text{ mV}$ \\
+            3 & $25{,}0$ & $\approx 0\text{ V}$ & $\approx \mathbf{120\text{ mV}}$ & $+10\text{ mV}$ \\
             \bottomrule
           \end{tabular}
         \end{center}
       \end{block}
-      \vspace{-0.1cm}
-      \begin{exampleblock}{Método da Regressão Linear}
-        \scriptsize Ajustando $I_P = \mathcal{R}_{\text{exp}}(\lambda)\cdot P + I_0$, a inclinação fornece $\mathcal{R}_{\text{exp}}$ reduzindo desvios de \textit{offset} (corrente de escuro / luz ambiente).
-      \end{exampleblock}
+      \vspace{-0.08cm}
+      \begin{alertblock}{Assinatura Logarítmica (Eq.\ 8.73 --- Rezende)}
+        \scriptsize
+        \begin{itemize}
+          \setlength{\itemsep}{3pt}
+          \item \textbf{Passos iguais de corrente:} $\Delta I_{1\to 2} = 8{,}2\text{ mA}$ e $\Delta I_{2\to 3} = 8{,}4\text{ mA}$.
+          \item \textbf{Compressão de tensão no $\text{Ge}$:} $\Delta V$ cai por um fator de 3 ($\mathbf{+30\text{ mV} \to +10\text{ mV}}$), comportamento típico de $V_{ca} = V_T\ln(I_L/I_s + 1)$.
+          \item \textbf{Ajuste teórico ($V_T = 25{,}26\text{ mV}$ fixo a $20\,^\circ\text{C}$):} com $I_{\text{th}} \approx 4{,}5\text{ mA}$, reproduz $80{,}3$, $108{,}3$ e $121{,}5\text{ mV}$ ($R^2 = 0{,}994$, resíduos $< 2\text{ mV}$).
+        \end{itemize}
+      \end{alertblock}
     \end{column}
 
-    \begin{column}{0.46\textwidth}
-      \begin{block}{Curvas Experimentais $I_P \times P$}
-        \begin{center}
-          \begin{tikzpicture}
-            \draw[dashed, color=SecondaryBlue, fill=white, rounded corners=4pt] (0,0) rectangle (6.2,4.5);
-            \node[align=center, font=\scriptsize\sffamily, color=PrimaryBlue] at (3.1,2.25) {
-              \textbf{[Inserir Gráfico $I_P$ (mA) $\times$ $P$ (mW)]}\\[6pt]
-              Pontos experimentais + retas ajustadas\\
-              para $\lambda_1 = 1350\text{ nm}$ e $\lambda_2 = 1550\text{ nm}$\\[4pt]
-              $\mathcal{R}_{\text{exp}}(1350) = \text{--- A/W}$ ($R^2 = \text{---}$)\\
-              $\mathcal{R}_{\text{exp}}(1550) = \text{--- A/W}$ ($R^2 = \text{---}$)
-            };
-          \end{tikzpicture}
-        \end{center}
-      \end{block}
+    \begin{column}{0.515\textwidth}
+      \begin{center}
+        \includegraphics[width=\textwidth]{figuras/experimento_fotovoltaico.png}
+      \end{center}
+      \vspace{-0.18cm}
+      \begin{exampleblock}{\footnotesize Síntese Visual}
+        \scriptsize O contraste entre a resposta nula do $\text{Si}$ ($\approx 0\text{ V}$) e a curva logarítmica do $\text{Ge}$ ($80\text{--}120\text{ mV}$) valida simultaneamente as Seções 8.3 e 8.4 de Rezende.
+      \end{exampleblock}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ============================================================================
-% SLIDE 9: [EXPERIMENTO 4/5] COMPARAÇÃO COM DATASHEET E ANÁLISE DE ERROS
+% SLIDE 12: [EXPERIMENTO 5/6] CONFRONTO COM DATASHEETS E INCERTEZAS
 % ============================================================================
-\begin{frame}[shrink=2]{Comparação com o Datasheet e Análise de Incertezas}
+\begin{frame}[shrink=2]{Confronto com os Datasheets e Análise de Incertezas}
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.43\textwidth}
-      \begin{center}
-        \includegraphics[width=0.95\textwidth]{figuras/sm05pd5a_responsividade.png}\\
-        {\scriptsize \textbf{Curva do Fabricante (SM05PD5A):} Crescimento linear até $1590\text{ nm}$ e corte no \textit{gap} do $\text{InGaAs}$ ($\lambda_g \approx 1700\text{ nm}$).}
-      \end{center}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Curvas de Responsividade dos Fabricantes (Thorlabs)}
+        \vspace{0.05cm}
+        \begin{columns}[T, onlytextwidth]
+          \begin{column}{0.49\textwidth}
+            \centering
+            \includegraphics[height=2.25cm, keepaspectratio]{figuras/sm05pd1a_responsividade.png}\\[3pt]
+            {\tiny \textbf{SM05PD1A ($\text{Si}$):} corte em $1100\text{ nm}$ $\Rightarrow$ $\mathcal{R}(1550) = 0$.}
+          \end{column}
+          \begin{column}{0.49\textwidth}
+            \centering
+            \includegraphics[height=2.25cm, keepaspectratio]{figuras/sm05pd6a_responsividade.png}\\[3pt]
+            {\tiny \textbf{SM05PD6A ($\text{Ge}$):} pico em $1550\text{ nm}$ ($0{,}85\text{ A/W}$).}
+          \end{column}
+        \end{columns}
+      \end{block}
       \vspace{-0.1cm}
-      \begin{exampleblock}{Razão Esperada entre os Lasers}
+      \begin{exampleblock}{Ordem de Grandeza de $V_{ca}$ no $\text{Ge}$ ($80\text{--}120\text{ mV}$)}
         \scriptsize
+        Pelo menor $E_g$ ($0{,}67\text{ eV}$), o $\text{Ge}$ tem corrente de saturação $I_s$ muito maior que o $\text{Si}$ ($\sim \mu\text{A}$ vs.\ $\sim \text{nA}$). Para $V_T = 25{,}26\text{ mV}$ ($20\,^\circ\text{C}$) e razão $I_L / I_s \approx 23\text{--}122$, a Eq.\ (8.73) fornece:
         \[
-          \frac{\mathcal{R}_{\text{ds}}(1550\text{ nm})}{\mathcal{R}_{\text{ds}}(1350\text{ nm})} \approx \frac{1{,}03}{0{,}88} \approx \mathbf{1{,}17}\quad (\sim 17\%\text{ maior})
+          V_{ca} = 25{,}26\text{ mV} \cdot \ln(24\text{ a }123) \approx \mathbf{80\text{ a }122\text{ mV}}
         \]
-        Pelo fluxo de fótons puro: $1550/1350 \approx 1{,}148$ ($+14{,}8\%$).
       \end{exampleblock}
     \end{column}
 
-    \begin{column}{0.54\textwidth}
-      \begin{block}{Síntese Comparativa: Teoria vs.\ Experimento}
-        \scriptsize
-        \begin{center}
-          \begin{tabular}{lccccc}
-            \toprule
-            $\lambda$ & $E_{\text{fóton}}$ & $\mathcal{R}_{\text{ds}}$ & $\mathcal{R}_{\text{exp}}$ & Desvio & $\eta_{\text{exp}}$ \\
-            (nm) & (eV) & (A/W) & (A/W) & (\%) & (\%) \\
-            \midrule
-            $1350$ & $0{,}919$ & $\approx 0{,}88$ & \textit{---} & \textit{---} & \textit{---} \\
-            $1550$ & $0{,}800$ & $\approx 1{,}03$ & \textit{---} & \textit{---} & \textit{---} \\
-            \midrule
-            \textit{Razão} & --- & $\approx 1{,}17$ & \textit{---} & \textit{---} & --- \\
-            \bottomrule
-          \end{tabular}
-        \end{center}
-      \end{block}
-      \vspace{-0.1cm}
-      \begin{alertblock}{Principais Fontes de Erro Experimental}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Interpretação Física dos Resultados}
         \scriptsize
         \begin{itemize}
-          \item \textbf{Potência óptica ($P$):} o visor do \texttt{MCLS1} mede via fotodiodo interno com precisão de $\mathbf{\pm 10\%}$ e não contabiliza perdas nos conectores da fibra.
-          \item \textbf{Acoplamento fibra--sensor:} divergência do feixe ou alinhamento fora do centro da área ativa ($\varnothing\,2{,}0\text{ mm}$) e reflexão na entrada.
-          \item \textbf{Leitura elétrica:} tolerância do resistor $R_L$, resistência de contato e corrente de escuro/ruído térmico.
+          \setlength{\itemsep}{3.5pt}
+          \item \textbf{Transparência do SM05PD1A:} em $1550\text{ nm}$ ($0{,}80\text{ eV}$), não há absorção interbanda no $\text{Si}$ ($1{,}12\text{ eV}$), mantendo $V \approx 0\text{ V}$ mesmo em $I_{\text{máx}} = 25\text{ mA}$.
+          \item \textbf{Eficiência do SM05PD6A:} o comprimento de onda do laser coincide exatamente com $\lambda_P = 1550\text{ nm}$ do $\text{Ge}$ ($\eta \approx 68\%$).
+          \item \textbf{Temperatura ($20\,^\circ\text{C}$ vs.\ $25\,^\circ\text{C}$):} operar $5\,^\circ\text{C}$ abaixo do padrão reduz levemente $I_s$ e o ruído térmico sem deslocar o corte de $1550\text{ nm}$.
+        \end{itemize}
+      \end{block}
+      \vspace{-0.1cm}
+      \begin{alertblock}{Principais Fontes de Incerteza Experimental}
+        \scriptsize
+        \begin{itemize}
+          \setlength{\itemsep}{3pt}
+          \item \textbf{Escala do osciloscópio ($100\text{ mV/div}$):} leituras aproximadas ($\sim 80, 110, 120\text{ mV}$) implicam incerteza visual estimada de $\pm 5\text{--}10\text{ mV}$.
+          \item \textbf{Conversão $I_{\text{laser}} \to P_L$:} depende da corrente de limiar $I_{\text{th}}$ do laser, de perdas no conector \texttt{FC/PC} e da resistência paralela $R_{\text{shunt}} \ge 25\text{ k}\Omega$ do $\text{Ge}$.
+          \item \textbf{Amostragem (3 pontos):} suficiente para comprovar o corte de \textit{gap} e a tendência logarítmica, mas limita o ajuste fino de $I_s$ e do fator de idealidade $n$.
         \end{itemize}
       \end{alertblock}
     \end{column}
@@ -501,19 +667,19 @@
 \end{frame}
 
 % ============================================================================
-% SLIDE 10: [EXPERIMENTO 5/5] CONCLUSÕES
+% SLIDE 13: [EXPERIMENTO 6/6] CONCLUSÕES
 % ============================================================================
-\begin{frame}{Conclusões}
-  \begin{block}{1. Seleção do Material e Teoria Quântica (Seção 8.3)}
-    A detecção em $1350\text{ nm}$ e $1550\text{ nm}$ exige semicondutores de \textit{gap} estreito e direto como a liga $\text{InGaAs}$ ($E_g \approx 0{,}73\text{ eV}$, corte $\lambda_g \approx 1{,}70\,\mu\text{m}$), superando a transparência do silício ($\lambda_g \approx 1{,}11\,\mu\text{m}$) nessas janelas de telecomunicações.
+\begin{frame}[shrink=6]{Conclusões}
+  \begin{block}{1. Confirmação Experimental do Corte pelo \textit{Gap} de Energia (Seção 8.3)}
+    Sob o laser de $\lambda = 1550\text{ nm}$ ($E_{\text{fóton}} = 0{,}80\text{ eV}$, $T = 20\,^\circ\text{C}$), o fotodiodo de \textbf{Silício (SM05PD1A)} apresentou saída nula ($\approx 0\text{ V}$) nos três níveis de corrente ($8{,}4$, $16{,}6$ e $25\text{ mA}$), confirmando que $\hbar\omega < E_g(\text{Si}) = 1{,}12\text{ eV}$ torna o cristal transparente. Em contraste, o \textbf{Germânio (SM05PD6A)} ($E_g = 0{,}67\text{ eV}$, pico em $1550\text{ nm}$) respondeu fortemente em todos os patamares.
   \end{block}
-  \vspace{0.08cm}
-  \begin{exampleblock}{2. Resposta Elétrica no Modo Fotocondutivo (Seção 8.4)}
-    A polarização reversa aplicada pelo módulo \textbf{PBM42} ($V_R \le 3\text{ V}$) alarga a região de depleção e garante a proporcionalidade linear entre fotocorrente e potência óptica ($I_P = \mathcal{R}(\lambda)\,P$), validada pelas curvas experimentais.
+  \vspace{0.05cm}
+  \begin{exampleblock}{2. Validação da Lei Logarítmica no Modo Fotovoltaico (Seção 8.4)}
+    Conectado diretamente à entrada de alta impedância do osciloscópio (sem polarização reversa), o \textbf{SM05PD6A} forneceu $\approx 80\text{ mV}$, $110\text{ mV}$ e $120\text{ mV}$ para $8{,}4$, $16{,}6$ e $25{,}0\text{ mA}$. A redução do ganho incremental ($\Delta V = +30\text{ mV} \to +10\text{ mV}$ para passos equivalentes de $\approx 8{,}3\text{ mA}$) comprova a resposta logarítmica $V_{ca} = \frac{k_B T}{e}\ln(I_L/I_s + 1)$ (Eq.\ 8.73 de Rezende, ajuste com $R^2 = 0{,}994$).
   \end{exampleblock}
-  \vspace{0.08cm}
-  \begin{alertblock}{3. Confirmação Experimental da Natureza Quântica de $\mathcal{R}(\lambda)$}
-    O aumento de $\mathcal{R}_{\text{exp}}$ de $1350\text{ nm}$ para $1550\text{ nm}$ comprova a relação $\mathcal{R}(\lambda) = \frac{\eta e\lambda}{hc}$: para uma mesma potência óptica incidente, fótons de menor energia ($hc/\lambda$) produzem um fluxo de fótons maior, gerando mais pares elétron-buraco por Watt.
+  \vspace{0.05cm}
+  \begin{alertblock}{3. Relação entre \textit{Gap}, Corrente de Escuro e Escolha do Modo de Operação}
+    A magnitude da tensão fotovoltaica no $\text{Ge}$ ($80\text{--}120\text{ mV}$) decorre de sua maior corrente de saturação reversa $I_s$ (consequência do menor $E_g$ frente ao $\text{Si}$). Conclui-se que o projeto de sistemas optoeletrônicos exige compatibilizar o \textit{gap} do material com o comprimento de onda ($\lambda \le hc/E_g$) e escolher o modo de operação adequado (fotovoltaico para simplicidade e baixo ruído; fotocondutivo para linearidade e alta velocidade).
   \end{alertblock}
 \end{frame}
 
